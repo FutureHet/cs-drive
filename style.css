@@ -888,17 +888,144 @@ kbd {
   font-weight: 600;
 }
 
+/* Touch Driving Controls (mobile / coarse pointer) */
+.touch-controls {
+  display: none;
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 12;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.dpad {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 6px;
+}
+
+.dpad-btn,
+.dpad-boost {
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dpad-btn.pressed,
+.dpad-boost.pressed {
+  background: rgba(56, 189, 248, 0.35);
+  border-color: var(--accent);
+  transform: scale(0.95);
+}
+
+.dpad-btn.up { grid-column: 2; grid-row: 1; }
+.dpad-btn.left { grid-column: 1; grid-row: 2; }
+.dpad-btn.down { grid-column: 2; grid-row: 2; }
+.dpad-btn.right { grid-column: 3; grid-row: 2; }
+
+.dpad-boost {
+  width: 74px;
+  height: 52px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    display: flex;
+  }
+}
+
 @media (max-width: 900px) {
   .cnn-pipeline,
   .rag-flow,
   .two-col-sim {
     grid-template-columns: 1fr;
   }
-  .track-drawer,
-  .station-drawer {
+  .hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand,
+  .hud-stats {
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  .brand p {
     display: none;
   }
-  .controls-pill {
-    font-size: 10.5px;
+  .hud-stats {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  #track-pill {
+    display: none;
+  }
+  .track-drawer,
+  .station-drawer {
+    display: block;
+    top: 66px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 54vh;
+    z-index: 25;
+  }
+  .track-drawer.collapsed {
+    transform: translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .station-drawer.collapsed {
+    transform: translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .touch-controls {
+    display: flex;
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+  }
+  .prompt-banner {
+    bottom: 132px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    justify-content: space-between;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .prompt-enter {
+    font-size: 12px;
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+  .hud-bottom {
+    display: none;
   }
 }

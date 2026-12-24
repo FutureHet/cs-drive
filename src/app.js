@@ -49,6 +49,12 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
+const isMobileView = () => window.innerWidth <= 900;
+if (isMobileView()) {
+  trackDrawer.classList.add("collapsed");
+  stationDrawer.classList.add("collapsed");
+}
+
 function selectTrack(trackId) {
   const found = TRACKS.find((t) => t.id === trackId);
   if (!found) return;
@@ -65,6 +71,9 @@ function selectTrack(trackId) {
   trackPill.textContent = `Track: ${found.short}`;
   renderTrackDrawer();
   renderStationDrawer();
+  if (isMobileView()) {
+    trackDrawer.classList.add("collapsed");
+  }
 }
 
 function renderTrackDrawer() {
@@ -106,6 +115,9 @@ function renderStationDrawer() {
     `;
     btn.addEventListener("click", () => {
       autopilotTarget = { x: st.x, y: st.y };
+      if (isMobileView()) {
+        stationDrawer.classList.add("collapsed");
+      }
       if (Math.hypot(st.x - car.x, st.y - car.y) <= st.radius + 32) {
         openStation(st);
       }
@@ -195,11 +207,51 @@ function closeSimulator() {
 }
 
 document.getElementById("toggle-tracks-btn").addEventListener("click", () => {
+  const willOpen = trackDrawer.classList.contains("collapsed");
   trackDrawer.classList.toggle("collapsed");
+  if (willOpen && isMobileView()) {
+    stationDrawer.classList.add("collapsed");
+  }
 });
 
 document.getElementById("toggle-map-btn").addEventListener("click", () => {
+  const willOpen = stationDrawer.classList.contains("collapsed");
   stationDrawer.classList.toggle("collapsed");
+  if (willOpen && isMobileView()) {
+    trackDrawer.classList.add("collapsed");
+  }
+});
+
+// Tap/click directly on the canvas to autopilot there (great on mobile & desktop!)
+canvas.addEventListener("pointerdown", (e) => {
+  if (modalOpen) return;
+  const worldX = car.x - window.innerWidth / 2 + e.clientX;
+  const worldY = car.y - window.innerHeight / 2 + e.clientY;
+  autopilotTarget = { x: worldX, y: worldY };
+  if (isMobileView()) {
+    trackDrawer.classList.add("collapsed");
+    stationDrawer.classList.add("collapsed");
+  }
+});
+
+// On-screen touch D-pad & Boost bindings
+document.querySelectorAll("[data-key]").forEach((btn) => {
+  const code = btn.getAttribute("data-key");
+  if (!code) return;
+  const press = (e) => {
+    e.preventDefault();
+    keys.add(code);
+    btn.classList.add("pressed");
+  };
+  const release = (e) => {
+    e.preventDefault();
+    keys.delete(code);
+    btn.classList.remove("pressed");
+  };
+  btn.addEventListener("pointerdown", press);
+  btn.addEventListener("pointerup", release);
+  btn.addEventListener("pointercancel", release);
+  btn.addEventListener("pointerleave", release);
 });
 
 promptEnter.addEventListener("click", () => {
