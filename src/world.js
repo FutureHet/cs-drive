@@ -99,7 +99,7 @@ export const TRACKS = [
     name: "DSA & Algorithms",
     short: "DSA",
     color: "#34d399",
-    status: "soon",
+    status: "live",
     subtitle: "Graphs, Heaps, Trees, Dynamic Programming",
     districts: [
       { id: "graphs", name: "Graph District", color: "#34d399", x: 240, y: 200, w: 660, h: 430 },
@@ -107,9 +107,9 @@ export const TRACKS = [
       { id: "dp", name: "DP & Sliding Window", color: "#4ade80", x: 740, y: 900, w: 720, h: 390 }
     ],
     stations: [
-      { id: "dijkstra", title: "Dijkstra & A* Pathfinding", short: "Dijkstra/A*", district: "Graph District", color: "#34d399", status: "planned", x: 570, y: 410, radius: 86, summary: "Planned: draw walls on a grid and race BFS, Dijkstra, and A* step by step with priority-queue inspection." },
-      { id: "median-heap", title: "Running Median (Two Heaps)", short: "Two Heaps", district: "Trees & Heaps", color: "#2dd4bf", status: "planned", x: 1610, y: 410, radius: 86, summary: "Planned: stream numbers into balanced max-heap/min-heap trees and watch O(log n) rebalancing live." },
-      { id: "sliding-window", title: "Sliding Window & DP Table", short: "Window / DP", district: "DP & Sliding Window", color: "#4ade80", status: "planned", x: 1100, y: 1095, radius: 88, summary: "Planned: step through memoization tables and optimal subarray windows with state transitions highlighted." }
+      { id: "dijkstra", title: "Dijkstra & A* Pathfinding", short: "Dijkstra/A*", district: "Graph District", color: "#34d399", status: "live", x: 570, y: 410, radius: 86, summary: "Planned: draw walls on a grid and race BFS, Dijkstra, and A* step by step with priority-queue inspection." },
+      { id: "median-heap", title: "Running Median (Two Heaps)", short: "Two Heaps", district: "Trees & Heaps", color: "#2dd4bf", status: "live", x: 1610, y: 410, radius: 86, summary: "Planned: stream numbers into balanced max-heap/min-heap trees and watch O(log n) rebalancing live." },
+      { id: "sliding-window", title: "Sliding Window & DP Table", short: "Window / DP", district: "DP & Sliding Window", color: "#4ade80", status: "live", x: 1100, y: 1095, radius: 88, summary: "Planned: step through memoization tables and optimal subarray windows with state transitions highlighted." }
     ]
   },
   {
@@ -117,15 +117,15 @@ export const TRACKS = [
     name: "Data-Intensive Systems",
     short: "Data Systems",
     color: "#f59e0b",
-    status: "soon",
+    status: "live",
     subtitle: "Consistent Hashing, Raft, Event Logs & Partitioning",
     districts: [
       { id: "stream", name: "Streaming & Logs", color: "#f59e0b", x: 240, y: 210, w: 680, h: 420 },
       { id: "consensus", name: "Consensus & Sharding", color: "#fb923c", x: 1260, y: 210, w: 680, h: 420 }
     ],
     stations: [
-      { id: "kafka-log", title: "Append-Only Event Log", short: "Kafka Log", district: "Streaming & Logs", color: "#f59e0b", status: "planned", x: 580, y: 420, radius: 88, summary: "Planned: partition assignment, consumer-group offset lag, ISR replication, and leader failover simulation." },
-      { id: "consistent-hash", title: "Consistent Hashing Ring", short: "Hash Ring", district: "Consensus & Sharding", color: "#fb923c", status: "planned", x: 1600, y: 420, radius: 88, summary: "Planned: add/remove nodes with virtual nodes (vnodes) and watch minimal key remapping across the ring." }
+      { id: "kafka-log", title: "Append-Only Event Log", short: "Kafka Log", district: "Streaming & Logs", color: "#f59e0b", status: "live", x: 580, y: 420, radius: 88, summary: "Planned: partition assignment, consumer-group offset lag, ISR replication, and leader failover simulation." },
+      { id: "consistent-hash", title: "Consistent Hashing Ring", short: "Hash Ring", district: "Consensus & Sharding", color: "#fb923c", status: "live", x: 1600, y: 420, radius: 88, summary: "Planned: add/remove nodes with virtual nodes (vnodes) and watch minimal key remapping across the ring." }
     ]
   },
   {
@@ -133,15 +133,15 @@ export const TRACKS = [
     name: "Databases & Storage",
     short: "Databases",
     color: "#60a5fa",
-    status: "soon",
+    status: "live",
     subtitle: "B+Trees, LSM-Trees, MVCC, WAL & Query Plans",
     districts: [
       { id: "storage", name: "Storage Engines", color: "#60a5fa", x: 240, y: 220, w: 680, h: 420 },
       { id: "tx", name: "Transactions & Plans", color: "#818cf8", x: 1260, y: 220, w: 680, h: 420 }
     ],
     stations: [
-      { id: "lsm-btree", title: "LSM-Tree vs B+Tree", short: "LSM / B+Tree", district: "Storage Engines", color: "#60a5fa", status: "planned", x: 580, y: 430, radius: 88, summary: "Planned: compare write amplification, MemTable flushing, SSTable compaction, and B+Tree page splits." },
-      { id: "mvcc", title: "MVCC & Query Execution", short: "MVCC / Plan", district: "Transactions & Plans", color: "#818cf8", status: "planned", x: 1600, y: 430, radius: 88, summary: "Planned: run concurrent read/write transactions under Snapshot Isolation and inspect Volcano query operators." }
+      { id: "lsm-btree", title: "LSM-Tree vs B+Tree", short: "LSM / B+Tree", district: "Storage Engines", color: "#60a5fa", status: "live", x: 580, y: 430, radius: 88, summary: "Planned: compare write amplification, MemTable flushing, SSTable compaction, and B+Tree page splits." },
+      { id: "mvcc", title: "MVCC & Query Execution", short: "MVCC / Plan", district: "Transactions & Plans", color: "#818cf8", status: "live", x: 1600, y: 430, radius: 88, summary: "Planned: run concurrent read/write transactions under Snapshot Isolation and inspect Volcano query operators." }
     ]
   },
   {
@@ -149,15 +149,15 @@ export const TRACKS = [
     name: "Networking",
     short: "Networking",
     color: "#f472b6",
-    status: "soon",
+    status: "live",
     subtitle: "TCP/UDP, TLS 1.3, DNS, HTTP/3 & Load Balancers",
     districts: [
       { id: "transport", name: "Transport & Handshakes", color: "#f472b6", x: 240, y: 220, w: 680, h: 420 },
       { id: "edge", name: "DNS, CDN & Edge", color: "#e879f9", x: 1260, y: 220, w: 680, h: 420 }
     ],
     stations: [
-      { id: "tcp-tls", title: "TCP + TLS 1.3 Handshake", short: "TCP / TLS", district: "Transport & Handshakes", color: "#f472b6", status: "planned", x: 580, y: 430, radius: 88, summary: "Planned: packet-by-packet sequence diagram comparing HTTP/1.1, HTTP/2, and QUIC/HTTP/3 RTT latency." },
-      { id: "dns-lb", title: "DNS & L7 Load Balancing", short: "DNS / LB", district: "DNS, CDN & Edge", color: "#e879f9", status: "planned", x: 1600, y: 430, radius: 88, summary: "Planned: trace recursive DNS resolution, Anycast routing, and rate-limiter token buckets under DDoS spikes." }
+      { id: "tcp-tls", title: "TCP + TLS 1.3 Handshake", short: "TCP / TLS", district: "Transport & Handshakes", color: "#f472b6", status: "live", x: 580, y: 430, radius: 88, summary: "Planned: packet-by-packet sequence diagram comparing HTTP/1.1, HTTP/2, and QUIC/HTTP/3 RTT latency." },
+      { id: "dns-lb", title: "DNS & L7 Load Balancing", short: "DNS / LB", district: "DNS, CDN & Edge", color: "#e879f9", status: "live", x: 1600, y: 430, radius: 88, summary: "Planned: trace recursive DNS resolution, Anycast routing, and rate-limiter token buckets under DDoS spikes." }
     ]
   },
   {
@@ -165,15 +165,15 @@ export const TRACKS = [
     name: "Caching & Core Concepts",
     short: "Caching",
     color: "#fbbf24",
-    status: "soon",
+    status: "live",
     subtitle: "LRU/LFU, Bloom Filters, Write Policies & Concurrency",
     districts: [
       { id: "eviction", name: "Eviction & Filters", color: "#fbbf24", x: 240, y: 220, w: 680, h: 420 },
       { id: "policies", name: "Write Policies & Locks", color: "#f97316", x: 1260, y: 220, w: 680, h: 420 }
     ],
     stations: [
-      { id: "lru-lfu", title: "LRU / LFU & Bloom Filter", short: "LRU / Bloom", district: "Eviction & Filters", color: "#fbbf24", status: "planned", x: 580, y: 430, radius: 88, summary: "Planned: send live GET/PUT key streams to compare hit rates, doubly-linked list pointers, and false positives." },
-      { id: "write-pol", title: "Write-Through vs Write-Back", short: "Cache Policy", district: "Write Policies & Locks", color: "#f97316", status: "planned", x: 1600, y: 430, radius: 88, summary: "Planned: simulate cache-aside, thundering herd coalescing, and write-back dirty-page flush trade-offs." }
+      { id: "lru-lfu", title: "LRU / LFU & Bloom Filter", short: "LRU / Bloom", district: "Eviction & Filters", color: "#fbbf24", status: "live", x: 580, y: 430, radius: 88, summary: "Planned: send live GET/PUT key streams to compare hit rates, doubly-linked list pointers, and false positives." },
+      { id: "write-pol", title: "Write-Through vs Write-Back", short: "Cache Policy", district: "Write Policies & Locks", color: "#f97316", status: "live", x: 1600, y: 430, radius: 88, summary: "Planned: simulate cache-aside, thundering herd coalescing, and write-back dirty-page flush trade-offs." }
     ]
   }
 ];
@@ -386,12 +386,7 @@ export function renderWorld(ctx, viewW, viewH, car, track, activeStation, explor
 
     ctx.fillStyle = st.status === "planned" ? "#94a3b8" : isDone ? "#22c55e" : st.color;
     ctx.font = '600 10.5px "JetBrains Mono", monospace';
-    const caption =
-      st.status === "planned"
-        ? "ROADMAP PREVIEW"
-        : isDone
-          ? "✓ EXPLORED"
-          : "ENTER TO SIMULATE";
+    const caption = isDone ? "✓ EXPLORED" : "ENTER TO SIMULATE";
     ctx.fillText(caption, st.x, st.y + st.radius + 18);
   }
   ctx.textAlign = "left";

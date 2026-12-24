@@ -1,26 +1,19 @@
 # CS-Drive — Drive Through Computer Science
 
-An interactive, multi-track 2D campus where you pick a **CS Track** from the left-hand panel, drive around with `WASD` / Arrow keys (or click any station to **autopilot**), and hit **`Enter`** to launch live, step-by-step visual simulators.
+An interactive, **6-track, 17-station** 2D engineering campus where you drive around with `WASD` / Arrow keys (or click any station to **autopilot**), hit **`Enter`**, and switch between a **live interactive simulator** and a **Staff-level Visual Engineering Guide** backed by open references (DDIA, RFCs, RocksDB, CS231n, Attention Is All You Need).
 
 > Zero build step required — pure HTML, CSS, ES Modules, and Canvas/SVG for instant loading and GitHub Pages deployment.
 
-## Tracks
+## All 6 Live Tracks (17 Interactive Simulators + Guides)
 
-| Track | Status | Stations |
-| :--- | :---: | :--- |
-| **AI & ML** | **Live (6)** | CNN Vision Pipeline, Transformer Self-Attention, Hybrid RAG Pipeline, K-Means Clustering, Gradient Descent, MLP Forward Pass |
-| **DSA & Algorithms** | Planned | Dijkstra & A*, Running Median (Two Heaps), Sliding Window & DP |
-| **Data-Intensive Systems** | Planned | Append-Only Event Log (Kafka), Consistent Hashing Ring |
-| **Databases & Storage** | Planned | LSM-Tree vs B+Tree, MVCC & Query Execution Plans |
-| **Networking** | Planned | TCP + TLS 1.3 Handshake, DNS & L7 Load Balancing |
-| **Caching & Core Concepts** | Planned | LRU/LFU & Bloom Filters, Write-Through vs Write-Back |
-
-## Controls
-- `W` `A` `S` `D` or **Arrow Keys**: Drive
-- `Shift`: Boost
-- `Enter` / `Space`: Open simulator at the nearby station
-- **Left Panel (`Tracks`)**: Switch between CS worlds
-- **Right Panel (`Stations`)**: Click any station to autopilot directly there
+| Track | Stations |
+| :--- | :--- |
+| **AI & ML (6)** | CNN Vision Pipeline, Transformer Self-Attention, Hybrid RAG Pipeline, K-Means Clustering, Gradient Descent, MLP Forward Pass |
+| **DSA & Algorithms (3)** | BFS / Dijkstra / A* Pathfinding Race, Running Median (Two Heaps), Sliding Window Fraud Alerts |
+| **Data-Intensive Systems (2)** | Append-Only Event Log (Kafka ISR & Lag), Consistent Hashing Ring (Virtual Nodes) |
+| **Databases & Storage (2)** | LSM-Tree vs B+Tree (RUM Conjecture), MVCC Snapshot Isolation (`xmin`/`xmax`) |
+| **Networking (2)** | TCP + TLS 1.3 vs HTTP/3 QUIC Handshake (0/1/2/3 RTT), Recursive DNS & L7 Token Bucket |
+| **Caching & Core Concepts (2)** | LRU Cache + Bloom Filter (16-bit), Cache-Aside / Write-Through / Write-Back + Singleflight |
 
 ## Run Locally
 ```bash
@@ -29,6 +22,5 @@ python3 -m http.server 8000
 # Open http://localhost:8000
 ```
 
-## Extending
-1. Add a new track or station in `TRACKS` inside `src/world.js`.
-2. Add a `case` and renderer in `src/simulators.js`, and set `status: "live"`.
+## Release & Deploy
+Pushing to `main`, `milestone/*`, or any `v*` release tag deploys automatically via `.github/workflows/deploy.yml`.

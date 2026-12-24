@@ -1,4 +1,6 @@
-// Interactive, mathematically real visual simulators for all 6 AI/ML stations.
+import { mountSystemsSimulator } from "./simulators_systems.js";
+
+// Interactive, mathematically real visual simulators for all 17 CS-Drive stations.
 // Each mount function returns an optional cleanup callback invoked when closing the modal.
 
 export function mountSimulator(stationId, container) {
@@ -17,8 +19,7 @@ export function mountSimulator(stationId, container) {
     case "mlp":
       return mountMlpSimulator(container);
     default:
-      container.textContent = "Simulator not implemented yet.";
-      return null;
+      return mountSystemsSimulator(stationId, container);
   }
 }
 

@@ -770,6 +770,124 @@ kbd {
   margin: 8px 0;
 }
 
+/* Modal Tabs & Engineering Guide */
+.sim-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.sim-tab {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 7px;
+}
+
+.sim-tab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.guide-block {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.guide-block h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide-block p,
+.guide-block li {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.guide-block ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.guide-block a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Pathfinding Grid */
+.pf-grid {
+  display: grid;
+  gap: 3px;
+  background: rgba(7, 13, 25, 0.8);
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.pf-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: rgba(30, 41, 59, 0.65);
+  cursor: pointer;
+}
+
+.pf-cell.start { background: #22c55e; }
+.pf-cell.goal { background: #f43f5e; }
+.pf-cell.wall { background: #475569; }
+.pf-cell.visited { background: rgba(56, 189, 248, 0.35); }
+.pf-cell.path { background: #f59e0b; }
+
+/* Heap / Array / Bloom Chips */
+.heap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.heap-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(30, 41, 59, 0.7);
+  color: var(--muted);
+}
+
+.heap-chip.root {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.heap-chip.hi {
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #34d399;
+}
+
+.heap-chip.alert {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+  font-weight: 600;
+}
+
 @media (max-width: 900px) {
   .cnn-pipeline,
   .rag-flow,

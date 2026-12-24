@@ -1,3 +1,4 @@
+import { STATION_GUIDES } from "./guides.js";
 import { mountSimulator } from "./simulators.js";
 import {
   TRACKS,
@@ -118,6 +119,24 @@ function renderStationDrawer() {
     : "Roadmap Track";
 }
 
+function renderGuide(station, target) {
+  const g = STATION_GUIDES[station.id];
+  if (!g) {
+    target.innerHTML = `<div class="sim-note">Guide coming soon for ${station.title}.</div>`;
+    return;
+  }
+  const refsHtml = g.refs
+    .map((r) => `<li><a href="${r.url}" target="_blank" rel="noreferrer">${r.label} &#8599;</a></li>`)
+    .join("");
+  const tipsHtml = g.tradeoffs.map((t) => `<li>${t}</li>`).join("");
+  target.innerHTML = `
+    <div class="guide-block"><h4>Core Mechanism</h4><p>${g.idea}</p></div>
+    <div class="guide-block"><h4>Complexity / Latency Profile</h4><p><code>${g.complexity}</code></p></div>
+    <div class="guide-block"><h4>Production Trade-offs &amp; Pitfalls</h4><ul>${tipsHtml}</ul></div>
+    <div class="guide-block"><h4>Open References</h4><ul>${refsHtml}</ul></div>
+  `;
+}
+
 function openStation(station) {
   if (!station) return;
   modalOpen = true;
@@ -134,18 +153,31 @@ function openStation(station) {
     cleanupSimulator = null;
   }
 
-  if (station.status === "planned") {
-    simContent.innerHTML = `
-      <div class="sim-note" style="margin-top:0">
-        <strong>Roadmap Station — Next Build:</strong> ${station.summary}<br/><br/>
-        Drive back to the <strong>AI &amp; ML</strong> track on the left panel to interact with all 6 live simulators (CNN, Transformer, Hybrid RAG, Gradient Descent, K-Means, MLP).
-      </div>
-    `;
-  } else {
-    explored.add(station.id);
-    renderStationDrawer();
-    cleanupSimulator = mountSimulator(station.id, simContent);
-  }
+  explored.add(station.id);
+  renderStationDrawer();
+
+  simContent.innerHTML = `
+    <div class="sim-tabs">
+      <button class="sim-tab active" data-tab="sim" type="button">Interactive Simulator</button>
+      <button class="sim-tab" data-tab="guide" type="button">Visual Engineering Guide</button>
+    </div>
+    <div id="tab-sim-panel"></div>
+    <div id="tab-guide-panel" hidden></div>
+  `;
+
+  const simPanel = simContent.querySelector("#tab-sim-panel");
+  const guidePanel = simContent.querySelector("#tab-guide-panel");
+  cleanupSimulator = mountSimulator(station.id, simPanel);
+  renderGuide(station, guidePanel);
+
+  simContent.querySelectorAll(".sim-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-tab");
+      simContent.querySelectorAll(".sim-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      simPanel.hidden = mode !== "sim";
+      guidePanel.hidden = mode !== "guide";
+    });
+  });
 
   simBackdrop.hidden = false;
   promptBanner.hidden = true;
