@@ -1,7 +1,7 @@
 {
-  "name": "ai-model-atlas",
+  "name": "cs-drive",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Interactive drivable 2D campus for visually exploring AI/ML & LLM architectures."
+  "description": "Drive through Computer Science — interactive multi-track visual sandbox for AI/ML, DSA, Data-Intensive Systems, Databases, Networking, and Caching."
 }

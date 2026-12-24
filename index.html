@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Model Atlas — Drive Through ML &amp; LLM Architectures</title>
-  <meta name="description" content="Interactive drivable 2D campus where you drive to AI/ML stations and launch live step-by-step simulators for CNN, Transformers, RAG, Gradient Descent, K-Means, and MLPs." />
+  <title>CS-Drive — Drive Through Computer Science</title>
+  <meta name="description" content="Interactive multi-track 2D campus where you drive across AI/ML, DSA, Data-Intensive Systems, Databases, Networking, and Caching and launch live visual simulators." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,30 +13,41 @@
 </head>
 
 <body>
-  <!-- Full-viewport 2D Drivable AI Campus -->
-  <canvas id="world-canvas" aria-label="Drivable AI Model Campus"></canvas>
+  <!-- Full-viewport 2D Drivable Engineering Campus -->
+  <canvas id="world-canvas" aria-label="Drivable CS-Drive Campus"></canvas>
 
   <!-- Top HUD -->
   <header class="hud-top">
     <div class="brand">
-      <span class="brand-dot"></span>
+      <span class="brand-dot" id="brand-dot"></span>
       <div>
-        <h1>AI Model Atlas</h1>
-        <p>Drive through ML &amp; LLM architectures &middot; by <a href="https://futurehet.github.io/Het_Patel_Portfolio/" target="_blank" rel="noreferrer">Het Patel</a></p>
+        <h1>CS-Drive</h1>
+        <p>Drive through Computer Science &middot; by <a href="https://futurehet.github.io/Het_Patel_Portfolio/" target="_blank" rel="noreferrer">Het Patel</a></p>
       </div>
     </div>
 
     <div class="hud-stats">
-      <div class="stat-pill" id="explored-pill">Explored: 0 / 6</div>
+      <div class="stat-pill" id="track-pill">Track: AI &amp; ML</div>
+      <div class="stat-pill ok" id="explored-pill">Explored: 0 / 6</div>
+      <button class="hud-btn" id="toggle-tracks-btn" type="button">Tracks</button>
       <button class="hud-btn" id="toggle-map-btn" type="button">Stations</button>
     </div>
   </header>
 
-  <!-- Station Quick-Jump Drawer (also Autopilot!) -->
-  <aside class="station-drawer" id="station-drawer">
+  <!-- LEFT-HAND TRACK SELECTOR PANEL -->
+  <aside class="track-drawer" id="track-drawer" aria-label="Learning Tracks">
+    <div class="drawer-head">
+      <span>Tracks</span>
+      <small>Switch campus world</small>
+    </div>
+    <div id="track-list" class="track-list"></div>
+  </aside>
+
+  <!-- RIGHT-HAND STATION QUICK-JUMP / AUTOPILOT DRAWER -->
+  <aside class="station-drawer" id="station-drawer" aria-label="Stations">
     <div class="drawer-head">
       <span>Jump / Autopilot</span>
-      <small>Click a station to drive there</small>
+      <small>Click to drive there</small>
     </div>
     <div id="station-list" class="station-list"></div>
   </aside>
@@ -48,7 +59,7 @@
       <strong id="prompt-title"></strong>
     </div>
     <button class="prompt-enter" id="prompt-enter" type="button">
-      Press <kbd>Enter</kbd> to Simulate &rarr;
+      Press <kbd>Enter</kbd> to Open &rarr;
     </button>
   </div>
 
@@ -58,12 +69,12 @@
       <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrows: Drive &nbsp;&middot;&nbsp;
       <kbd>Shift</kbd>: Boost &nbsp;&middot;&nbsp;
       <kbd>Enter</kbd>: Open Simulator &nbsp;&middot;&nbsp;
-      Click any station to Autopilot
+      Pick a track on the left, click any station to Autopilot
     </div>
     <div class="speed-pill" id="speed-pill">0 km/h</div>
   </footer>
 
-  <!-- Interactive Simulator Modal -->
+  <!-- Interactive Simulator / Roadmap Preview Modal -->
   <div class="sim-backdrop" id="sim-backdrop" hidden>
     <div class="sim-modal" role="dialog" aria-modal="true" aria-labelledby="sim-title">
       <div class="sim-header">

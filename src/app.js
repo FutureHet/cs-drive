@@ -1,6 +1,6 @@
 import { mountSimulator } from "./simulators.js";
 import {
-  STATIONS,
+  TRACKS,
   createCar,
   findNearestStation,
   renderWorld,
@@ -10,7 +10,11 @@ import {
 const canvas = document.getElementById("world-canvas");
 const ctx = canvas.getContext("2d");
 
+const brandDot = document.getElementById("brand-dot");
+const trackPill = document.getElementById("track-pill");
 const exploredPill = document.getElementById("explored-pill");
+const trackDrawer = document.getElementById("track-drawer");
+const trackList = document.getElementById("track-list");
 const stationDrawer = document.getElementById("station-drawer");
 const stationList = document.getElementById("station-list");
 const promptBanner = document.getElementById("prompt-banner");
@@ -26,6 +30,7 @@ const simSubtitle = document.getElementById("sim-subtitle");
 const simContent = document.getElementById("sim-content");
 const simClose = document.getElementById("sim-close");
 
+let currentTrack = TRACKS[0];
 const car = createCar();
 const keys = new Set();
 const explored = new Set();
@@ -43,9 +48,48 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
+function selectTrack(trackId) {
+  const found = TRACKS.find((t) => t.id === trackId);
+  if (!found) return;
+  currentTrack = found;
+  car.x = 1100;
+  car.y = 735;
+  car.speed = 0;
+  car.angle = -Math.PI / 2;
+  car.trail = [];
+  autopilotTarget = null;
+  activeStation = null;
+  brandDot.style.background = found.color;
+  brandDot.style.boxShadow = `0 0 12px ${found.color}`;
+  trackPill.textContent = `Track: ${found.short}`;
+  renderTrackDrawer();
+  renderStationDrawer();
+}
+
+function renderTrackDrawer() {
+  trackList.innerHTML = "";
+  for (const t of TRACKS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `track-item ${t.id === currentTrack.id ? "active" : ""}`;
+    btn.innerHTML = `
+      <div class="tr-left">
+        <span class="tr-dot" style="background:${t.color}"></span>
+        <div>
+          <strong>${t.name}</strong>
+          <span>${t.stations.length} station${t.stations.length === 1 ? "" : "s"}</span>
+        </div>
+      </div>
+      <span class="tr-badge ${t.status === "live" ? "live" : ""}">${t.status === "live" ? "Live" : "Soon"}</span>
+    `;
+    btn.addEventListener("click", () => selectTrack(t.id));
+    trackList.appendChild(btn);
+  }
+}
+
 function renderStationDrawer() {
   stationList.innerHTML = "";
-  for (const st of STATIONS) {
+  for (const st of currentTrack.stations) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `station-item ${activeStation && activeStation.id === st.id ? "active" : ""}`;
@@ -57,31 +101,31 @@ function renderStationDrawer() {
           <span>${st.district.replace(" District", "")}</span>
         </div>
       </div>
-      <span class="st-check">${explored.has(st.id) ? "✓" : "→"}</span>
+      <span class="st-check">${st.status === "planned" ? "·" : explored.has(st.id) ? "✓" : "→"}</span>
     `;
     btn.addEventListener("click", () => {
       autopilotTarget = { x: st.x, y: st.y };
-      // If already parked at this station, open immediately
       if (Math.hypot(st.x - car.x, st.y - car.y) <= st.radius + 32) {
-        openSimulator(st);
+        openStation(st);
       }
     });
     stationList.appendChild(btn);
   }
-  exploredPill.textContent = `Explored: ${explored.size} / ${STATIONS.length}`;
+  const liveStations = currentTrack.stations.filter((s) => s.status === "live");
+  const doneCount = liveStations.filter((s) => explored.has(s.id)).length;
+  exploredPill.textContent = liveStations.length
+    ? `Explored: ${doneCount} / ${liveStations.length}`
+    : "Roadmap Track";
 }
 
-function openSimulator(station) {
+function openStation(station) {
   if (!station) return;
   modalOpen = true;
   keys.clear();
   car.speed = 0;
   autopilotTarget = null;
 
-  explored.add(station.id);
-  renderStationDrawer();
-
-  simDistrict.textContent = station.district;
+  simDistrict.textContent = `${currentTrack.name} · ${station.district}`;
   simTitle.textContent = station.title;
   simSubtitle.textContent = station.summary;
 
@@ -89,7 +133,19 @@ function openSimulator(station) {
     cleanupSimulator();
     cleanupSimulator = null;
   }
-  cleanupSimulator = mountSimulator(station.id, simContent);
+
+  if (station.status === "planned") {
+    simContent.innerHTML = `
+      <div class="sim-note" style="margin-top:0">
+        <strong>Roadmap Station — Next Build:</strong> ${station.summary}<br/><br/>
+        Drive back to the <strong>AI &amp; ML</strong> track on the left panel to interact with all 6 live simulators (CNN, Transformer, Hybrid RAG, Gradient Descent, K-Means, MLP).
+      </div>
+    `;
+  } else {
+    explored.add(station.id);
+    renderStationDrawer();
+    cleanupSimulator = mountSimulator(station.id, simContent);
+  }
 
   simBackdrop.hidden = false;
   promptBanner.hidden = true;
@@ -106,12 +162,16 @@ function closeSimulator() {
   simContent.innerHTML = "";
 }
 
+document.getElementById("toggle-tracks-btn").addEventListener("click", () => {
+  trackDrawer.classList.toggle("collapsed");
+});
+
 document.getElementById("toggle-map-btn").addEventListener("click", () => {
   stationDrawer.classList.toggle("collapsed");
 });
 
 promptEnter.addEventListener("click", () => {
-  if (activeStation) openSimulator(activeStation);
+  if (activeStation) openStation(activeStation);
 });
 
 simClose.addEventListener("click", closeSimulator);
@@ -128,7 +188,7 @@ window.addEventListener("keydown", (e) => {
 
   if ((e.code === "Enter" || e.code === "Space") && activeStation) {
     e.preventDefault();
-    openSimulator(activeStation);
+    openStation(activeStation);
     return;
   }
 
@@ -149,7 +209,7 @@ function loop(now) {
 
   if (!modalOpen) {
     autopilotTarget = stepCarPhysics(car, keys, autopilotTarget, dt);
-    const nearest = findNearestStation(car);
+    const nearest = findNearestStation(car, currentTrack);
     const changed = (nearest && nearest.id) !== (activeStation && activeStation.id);
     activeStation = nearest;
     if (changed) renderStationDrawer();
@@ -164,9 +224,10 @@ function loop(now) {
     speedPill.textContent = `${Math.round(Math.abs(car.speed) * 0.25)} km/h`;
   }
 
-  renderWorld(ctx, window.innerWidth, window.innerHeight, car, activeStation, explored, now / 1000);
+  renderWorld(ctx, window.innerWidth, window.innerHeight, car, currentTrack, activeStation, explored, now / 1000);
   requestAnimationFrame(loop);
 }
 
+renderTrackDrawer();
 renderStationDrawer();
 requestAnimationFrame(loop);
